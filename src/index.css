@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-slate-100;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(30, 32, 48, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-glow {
+  background: rgba(30, 32, 48, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 113, 254, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(59, 113, 254, 0.05);
+}
+
+/* Glow effects */
+.glow-text-blue {
+  text-shadow: 0 0 20px rgba(59, 113, 254, 0.4);
+}
+
+.glow-btn {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, #3b71fe, #2550f4, #6b9cff);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(4px);
+}
+
+.glow-btn:hover::after {
+  opacity: 0.75;
+}
+
+/* Before/After slider */
+.compare-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.compare-slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: white;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12131e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3e405d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5971fe;
+}
+
+/* Custom Checkered Canvas Background */
+.canvas-checkered {
+  background-image: linear-gradient(45deg, #161722 25%, transparent 25%),
+                    linear-gradient(-45deg, #161722 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, #161722 75%),
+                    linear-gradient(-45deg, transparent 75%, #161722 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #0d0e15;
+}
+
+/* Custom input style */
+.form-input {
+  @apply bg-dark-900 border border-dark-600 rounded-lg px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all;
+}
